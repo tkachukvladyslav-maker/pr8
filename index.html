@@ -1,0 +1,774 @@
+﻿
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODEFOLIO — Моє портфоліо</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+ --bg:#080b12;
+ --panel:#101521;
+ --panel2:#151c2a;
+ --border:rgba(255,255,255,.08);
+ --text:#f4f6fb;
+ --muted:#8993a7;
+ --blue:#5685ff;
+ --cyan:#62d9ff;
+ --green:#4cdb9b;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ width:600px;height:600px;
+ background:#2456ff;
+ filter:blur(180px);
+ opacity:.12;
+ top:-350px;left:25%;
+ pointer-events:none;
+ z-index:-1;
+}
+
+button,input{font:inherit}
+
+button{cursor:pointer}
+
+.nav{
+ height:76px;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 7%;
+ position:sticky;
+ top:0;
+ background:rgba(8,11,18,.88);
+ backdrop-filter:blur(20px);
+ z-index:10;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-weight:900;
+ font-size:19px;
+ letter-spacing:-1px;
+}
+
+.logo-icon{
+ width:37px;height:37px;
+ display:grid;place-items:center;
+ border-radius:11px;
+ background:linear-gradient(135deg,#477bff,#7955ef);
+ font-size:20px;
+}
+
+.nav-right{
+ display:flex;align-items:center;gap:20px;
+ color:var(--muted);font-size:12px;
+}
+
+.status{
+ display:flex;align-items:center;gap:8px;
+ background:#11241e;
+ color:#63e7ac;
+ padding:9px 13px;
+ border:1px solid #254d3c;
+ border-radius:30px;
+ font-weight:700;
+}
+
+.dot{
+ width:7px;height:7px;
+ background:#4cdb9b;border-radius:50%;
+ box-shadow:0 0 12px #4cdb9b;
+}
+
+.container{
+ width:min(1150px,88%);
+ margin:auto;
+}
+
+.hero{
+ padding:95px 0 65px;
+ animation:appear .8s ease;
+}
+
+.eyebrow{
+ color:#76a0ff;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:3px;
+ margin-bottom:25px;
+ display:flex;align-items:center;gap:10px;
+}
+
+.eyebrow:before{
+ content:"";
+ width:24px;height:1px;background:#76a0ff;
+}
+
+h1{
+ font-size:clamp(48px,8vw,88px);
+ letter-spacing:-6px;
+ line-height:1.04;
+ font-weight:900;
+}
+
+.gradient{
+ background:linear-gradient(100deg,#6294ff,#a78bfa,#62d9ff);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.hero-desc{
+ color:var(--muted);
+ max-width:570px;
+ font-size:15px;
+ line-height:1.9;
+ margin-top:25px;
+}
+
+.hero-actions{
+ display:flex;gap:13px;
+ margin-top:32px;flex-wrap:wrap;
+}
+
+.btn{
+ border:1px solid var(--border);
+ background:var(--panel);
+ color:white;
+ border-radius:10px;
+ padding:14px 21px;
+ font-size:13px;
+ font-weight:700;
+ transition:.25s;
+}
+
+.btn:hover{
+ transform:translateY(-3px);
+ border-color:var(--blue);
+}
+
+.btn.primary{
+ background:linear-gradient(110deg,#477bff,#7055e9);
+ border:0;
+ box-shadow:0 8px 30px #426aff35;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin:15px 0 75px;
+}
+
+.stat{
+ background:linear-gradient(145deg,#121a29,#0e131e);
+ border:1px solid var(--border);
+ padding:25px;
+ border-radius:15px;
+ transition:.3s;
+}
+
+.stat:hover{transform:translateY(-4px);border-color:#5685ff55}
+
+.stat-number{
+ font-size:32px;font-weight:900;
+ letter-spacing:-1px;
+}
+
+.stat-label{
+ color:var(--muted);
+ font-size:12px;margin-top:7px;
+}
+
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:end;gap:20px;
+ margin-bottom:25px;
+}
+
+.section-head h2{
+ font-size:28px;letter-spacing:-1px;
+}
+
+.section-head p{
+ color:var(--muted);font-size:12px;margin-top:9px;
+}
+
+.count{
+ color:#85a7ff;font-size:12px;font-weight:700;
+}
+
+.toolbar{
+ display:flex;gap:12px;
+ margin-bottom:20px;
+}
+
+.search{
+ flex:1;
+ background:#101521;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:14px 17px;
+ color:white;outline:none;
+ font-size:13px;
+ transition:.2s;
+}
+
+.search:focus{border-color:var(--blue)}
+
+.search::placeholder{color:#697489}
+
+.filter{
+ background:#101521;
+ color:#b5c0d3;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:0 17px;
+ font-size:12px;
+}
+
+.projects{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:16px;
+}
+
+.project{
+ background:linear-gradient(145deg,#121927,#0e131d);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:25px;
+ transition:.3s;
+ position:relative;
+ overflow:hidden;
+ animation:appear .5s ease both;
+}
+
+.project:hover{
+ transform:translateY(-5px);
+ border-color:#5685ff65;
+ box-shadow:0 15px 45px #0005;
+}
+
+.project-top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:23px;
+}
+
+.project-number{
+ color:#6f96ff;
+ font-size:12px;font-weight:800;
+ letter-spacing:2px;
+}
+
+.file-icon{
+ width:43px;height:43px;
+ display:grid;place-items:center;
+ background:#1b2a49;
+ color:#79a2ff;
+ border-radius:11px;
+ font-size:19px;
+}
+
+.project h3{
+ font-size:19px;
+ letter-spacing:-.5px;
+ margin-bottom:10px;
+}
+
+.project p{
+ font-size:12px;color:var(--muted);
+ line-height:1.8;min-height:43px;
+}
+
+.project-bottom{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-top:25px;
+ padding-top:18px;border-top:1px solid var(--border);
+}
+
+.file-type{
+ font-size:11px;color:#8b9bb7;
+ font-family:monospace;
+}
+
+.open-btn{
+ background:#1b2b4b;
+ border:1px solid #294778;
+ color:#91b0ff;
+ padding:10px 14px;
+ border-radius:8px;
+ font-size:11px;font-weight:700;
+ transition:.2s;
+}
+
+.open-btn:hover{background:#3157a0;color:white}
+
+.no-results{
+ display:none;
+ padding:50px;
+ text-align:center;
+ color:var(--muted);
+ grid-column:1/-1;
+}
+
+.about{
+ margin-top:85px;
+ background:linear-gradient(120deg,#151f34,#111522);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:35px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:30px;
+}
+
+.about h2{font-size:24px;margin-bottom:12px}
+.about p{color:var(--muted);font-size:12px;line-height:1.8;max-width:500px}
+
+.about-icon{
+ width:75px;height:75px;
+ border-radius:20px;
+ background:linear-gradient(135deg,#487eff,#9a67ed);
+ display:grid;place-items:center;
+ font-size:32px;flex-shrink:0;
+}
+
+.footer{
+ margin-top:75px;
+ border-top:1px solid var(--border);
+ padding:30px 0;
+ display:flex;justify-content:space-between;
+ color:#667187;font-size:11px;
+}
+
+.modal{
+ position:fixed;inset:0;
+ background:#03050bdc;
+ backdrop-filter:blur(12px);
+ z-index:30;
+ display:none;
+ align-items:center;justify-content:center;
+ padding:20px;
+}
+
+.modal.active{display:flex}
+
+.modal-box{
+ width:min(750px,100%);
+ max-height:90vh;
+ overflow:auto;
+ background:#111824;
+ border:1px solid #29364c;
+ border-radius:17px;
+ padding:25px;
+ animation:appear .25s ease;
+}
+
+.modal-header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:20px;
+ gap:15px;
+}
+
+.modal-header h2{font-size:20px}
+
+.close{
+ background:#202a39;color:white;
+ border:0;border-radius:8px;
+ width:36px;height:36px;font-size:20px;
+}
+
+.modal-desc{
+ color:var(--muted);
+ font-size:12px;margin-bottom:20px;
+}
+
+.code-window{
+ background:#090e17;
+ border:1px solid #263247;
+ border-radius:12px;
+ overflow:hidden;
+}
+
+.code-top{
+ padding:12px 16px;
+ border-bottom:1px solid #263247;
+ display:flex;justify-content:space-between;
+ color:#8594ac;font-size:11px;
+}
+
+pre{
+ padding:22px;
+ overflow:auto;
+ font-family:"JetBrains Mono",monospace;
+ font-size:12px;
+ line-height:1.9;
+ color:#c5d6ef;
+ white-space:pre;
+}
+
+.modal-actions{
+ display:flex;gap:10px;
+ margin-top:18px;flex-wrap:wrap;
+}
+
+.modal-actions button{flex:1}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:700px){
+ .nav{padding:0 5%}
+ .container{width:90%}
+ .hero{padding:70px 0 45px}
+ h1{letter-spacing:-3px}
+ .stats{gap:8px}
+ .stat{padding:15px}
+ .stat-number{font-size:24px}
+ .stat-label{font-size:10px}
+ .projects{grid-template-columns:1fr}
+ .section-head{align-items:start;flex-direction:column}
+ .about{padding:24px}
+ .nav-right>span{display:none}
+ .footer{gap:15px;flex-direction:column}
+ .toolbar{flex-wrap:wrap}
+ .filter{height:43px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+ <div class="logo">
+  <div class="logo-icon">&lt;/&gt;</div>
+  CODEFOLIO<span style="color:#628dff">.</span>
+ </div>
+ <div class="nav-right">
+  <span>MY PROJECTS</span>
+  <span>PYTHON PORTFOLIO</span>
+  <div class="status"><div class="dot"></div> ONLINE</div>
+ </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+ <div class="eyebrow">PERSONAL DEVELOPER PORTFOLIO</div>
+ <h1>Мої роботи.<br><span class="gradient">Мій код.</span></h1>
+ <p class="hero-desc">
+  Вітаю у моєму електронному портфоліо!
+  Тут зібрані мої практичні роботи з програмування
+  на Python. Кожне завдання — це новий крок
+  у вивченні розробки та створенні програм.
+ </p>
+ <div class="hero-actions">
+  <button class="btn primary" onclick="document.querySelector('#projects').scrollIntoView({behavior:'smooth'})">
+   Переглянути проєкти ↗
+  </button>
+  <button class="btn" onclick="window.print()">Зберегти портфоліо</button>
+ </div>
+</section>
+
+<section class="stats">
+ <div class="stat">
+  <div class="stat-number" id="total">06</div>
+  <div class="stat-label">Виконаних завдань</div>
+ </div>
+ <div class="stat">
+  <div class="stat-number">PYTHON</div>
+  <div class="stat-label">Мова програмування</div>
+ </div>
+ <div class="stat">
+  <div class="stat-number">100%</div>
+  <div class="stat-label">Мої практичні роботи</div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="section-head">
+  <div>
+   <div class="eyebrow">MY COLLECTION</div>
+   <h2>Мої проєкти</h2>
+   <p>Вибери завдання, щоб переглянути його код.</p>
+  </div>
+  <div class="count" id="shown">06 РОБІТ</div>
+ </div>
+
+ <div class="toolbar">
+  <input class="search" id="search" placeholder="⌕  Пошук завдання..." oninput="render()">
+  <select class="filter" id="filter" onchange="render()">
+   <option value="all">Усі роботи</option>
+   <option value="text">Обробка тексту</option>
+  </select>
+ </div>
+
+ <div class="projects" id="projectList"></div>
+</section>
+
+<section class="about">
+ <div>
+  <div class="eyebrow">ABOUT THIS PORTFOLIO</div>
+  <h2>Навчання через практику.</h2>
+  <p>
+   Це моє особисте портфоліо навчальних робіт.
+   Я поступово розвиваю свої навички програмування,
+   вивчаю Python та працюю над новими завданнями.
+   Колекція буде постійно поповнюватися новими проєктами.
+  </p>
+ </div>
+ <div class="about-icon">⌨</div>
+</section>
+
+<footer class="footer">
+ <div>© 2026 CODEFOLIO. ALL RIGHTS RESERVED.</div>
+ <div>BUILT WITH PASSION & CODE.</div>
+</footer>
+
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+ <div class="modal-box">
+  <div class="modal-header">
+   <h2 id="modalTitle">Завдання</h2>
+   <button class="close" onclick="closeModal()">×</button>
+  </div>
+  <p class="modal-desc" id="modalDesc"></p>
+  <div class="code-window">
+   <div class="code-top">
+    <span id="fileName">project.py</span>
+    <span>PYTHON 3</span>
+   </div>
+   <pre><code id="code"></code></pre>
+  </div>
+  <div class="modal-actions">
+   <button class="btn primary" onclick="copyCode()">Копіювати код</button>
+   <button class="btn" onclick="downloadCode()">Завантажити .py</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const projects = [
+{
+ number:"01",
+ title:"Пошук літери П",
+ description:"Підрахунок кількості літер «п» та пошук слів, які починаються з цієї літери.",
+ file:"1.py",
+ category:"text",
+ code:`s = input("Введіть рядок: ")
+
+k = 0
+
+for i in s:
+    if i == "п" or i == "П":
+        k += 1
+
+print("Кількість літер п:", k)
+
+words = s.split()
+
+print("Слова, які починаються з п:")
+for word in words:
+    if word.lower().startswith("п"):
+        print(word)`
+},
+{
+ number:"02",
+ title:"Підрахунок слова",
+ description:"Програма знаходить, скільки разів задане слово зустрічається в тексті.",
+ file:"2.py",
+ category:"text",
+ code:`text = input("Введіть текст: ")
+word = input("Введіть слово: ")
+
+text = text.lower()
+word = word.lower()
+
+words = text.split()
+
+k = 0
+
+for i in words:
+    if i == word:
+        k += 1
+
+print("Слово зустрічається", k, "разів")`
+},
+{
+ number:"03",
+ title:"Видалення пробілів",
+ description:"Програма створює новий рядок без пробілів за допомогою циклу.",
+ file:"3.py",
+ category:"text",
+ code:`s = input("Введіть рядок: ")
+
+res = ""
+
+for i in s:
+    if i != " ":
+        res += i
+
+print("Рядок без пробілів:", res)`
+},
+{
+ number:"04",
+ title:"Видалення цифр",
+ description:"Видалення всіх цифр із заданого тексту за допомогою циклу та перевірки символів.",
+ file:"4.py",
+ category:"text",
+ code:`s = "Сьогодні я пробіг 5 км за 30 хвилин і спалив 250 калорій!"
+
+res = ""
+numbers = "0123456789"
+
+for i in s:
+    if i in numbers:
+        continue
+    res = res + i
+
+print("Рядок без цифр:", res)`
+},
+{
+ number:"05",
+ title:"Видалення великих літер",
+ description:"Програма прибирає всі великі літери з введеного користувачем рядка.",
+ file:"5.py",
+ category:"text",
+ code:`s = input("Введіть рядок: ")
+
+res = ""
+
+for i in s:
+    if not i.isupper():
+        res += i
+
+print("Рядок без великих літер:", res)`
+},
+{
+ number:"06",
+ title:"Підрахунок слів",
+ description:"Визначення кількості слів у реченні за допомогою split() та len().",
+ file:"6.py",
+ category:"text",
+ code:`s = input("Введіть речення: ")
+
+words = s.split()
+
+print("Кількість слів:", len(words))`
+}
+];
+
+let current = null;
+
+function render(){
+ const query = document.getElementById("search").value.toLowerCase();
+ const filter = document.getElementById("filter").value;
+
+ const filtered = projects.filter(p =>
+  (p.title.toLowerCase().includes(query) ||
+   p.description.toLowerCase().includes(query) ||
+   p.number.includes(query)) &&
+  (filter === "all" || p.category === filter)
+ );
+
+ document.getElementById("shown").textContent =
+  String(filtered.length).padStart(2,"0")+" РОБІТ";
+
+ document.getElementById("total").textContent =
+  String(projects.length).padStart(2,"0");
+
+ document.getElementById("projectList").innerHTML =
+ filtered.length ? filtered.map(p => `
+  <article class="project">
+   <div class="project-top">
+    <span class="project-number">TASK / ${p.number}</span>
+    <div class="file-icon">&lt;/&gt;</div>
+   </div>
+   <h3>${p.title}</h3>
+   <p>${p.description}</p>
+   <div class="project-bottom">
+    <span class="file-type">PYTHON · ${p.file}</span>
+    <button class="open-btn" onclick="openProject('${p.number}')">
+     Відкрити код ↗
+    </button>
+   </div>
+  </article>
+ `).join("") :
+ `<div class="no-results" style="display:block">
+  Нічого не знайдено. Спробуй інший запит.
+ </div>`;
+}
+
+function openProject(number){
+ current = projects.find(p => p.number === number);
+ if(!current)return;
+
+ document.getElementById("modalTitle").textContent =
+  "Завдання "+current.number+" — "+current.title;
+
+ document.getElementById("modalDesc").textContent =
+  current.description;
+
+ document.getElementById("fileName").textContent =
+  current.file;
+
+ document.getElementById("code").textContent = current.code;
+
+ document.getElementById("modal").classList.add("active");
+ document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+ document.getElementById("modal").classList.remove("active");
+ document.body.style.overflow="";
+}
+
+function copyCode(){
+ if(!current)return;
+ navigator.clipboard.writeText(current.code).then(()=>{
+  const btn=document.querySelector(".modal-actions .primary");
+  btn.textContent="✓ Скопійовано!";
+  setTimeout(()=>btn.textContent="Копіювати код",1800);
+ }).catch(()=>alert("Не вдалося скопіювати код."));
+}
+
+function downloadCode(){
+ if(!current)return;
+ const blob = new Blob([current.code],{type:"text/x-python;charset=utf-8"});
+ const url = URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=current.file;
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeModal();
+});
+
+render();
+</script>
+
+</body>
+</html>
